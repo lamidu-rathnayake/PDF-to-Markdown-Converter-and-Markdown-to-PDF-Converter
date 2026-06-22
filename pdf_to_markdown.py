@@ -175,21 +175,21 @@ def _element_sort_key(element):
 
 def convert_pdf_to_markdown(pdf_path, output_path=None):
 	if not os.path.isfile(pdf_path):
-		raise FileNotFoundError(f"File not found: {pdf_path}")
+		raise FileNotFoundError(f"❌ File not found: '{pdf_path}'\n\nHint: Place your PDF file in this folder and name it 'input.pdf', or pass the file name as an argument.\nExample: python pdf_to_markdown.py my_document.pdf")
 
 	if not pdf_path.lower().endswith(".pdf"):
-		raise ValueError("Input file must be a PDF")
+		raise ValueError(f"❌ '{pdf_path}' is not a PDF file.\n\nHint: Make sure your file has a .pdf extension.\nExample: input.pdf or my_document.pdf")
 
 	markdown_parts = []
 
 	try:
 		document = fitz.open(pdf_path)
 	except Exception as exc:
-		raise ValueError(f"Unable to open PDF: {pdf_path}") from exc
+		raise ValueError(f"❌ Unable to open PDF: {pdf_path}\n\nThe file may be corrupted or locked. Try:\n- Making sure the PDF is not open in another program\n- Checking the file is a valid PDF") from exc
 
 	try:
 		if document.page_count == 0:
-			raise ValueError("PDF contains no pages")
+			raise ValueError("❌ The PDF file appears to be empty (no pages found).\n\nCheck that the PDF is valid and contains content.")
 
 		for page_number in range(document.page_count):
 			page = document.load_page(page_number)

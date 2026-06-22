@@ -470,16 +470,16 @@ def build_pdf(parsed_content, output_path):
 
 def convert_markdown_to_pdf(md_path):
 	if not os.path.isfile(md_path):
-		raise FileNotFoundError(f"File not found: {md_path}")
+		raise FileNotFoundError(f"❌ File not found: '{md_path}'\n\nHint: Place your Markdown file in this folder and name it 'input.md', or pass the file name as an argument.\nExample: python markdown_to_pdf.py my_notes.md")
 	if not md_path.lower().endswith(".md"):
-		raise ValueError("Input file must be a Markdown file")
+		raise ValueError(f"❌ '{md_path}' is not a Markdown file.\n\nHint: Make sure your file has a .md extension.\nExample: input.md or my_notes.md")
 
 	parsed_content = []
 	with open(md_path, "r", encoding="utf-8") as source:
 		parsed_content = parse_markdown_lines(source)
 
 	if not parsed_content:
-		raise ValueError("Markdown file is empty")
+		raise ValueError("❌ The Markdown file appears to be empty.\n\nCheck that the file contains content and is in valid Markdown format.")
 
 	output_path = os.path.join(os.path.dirname(md_path), "output.pdf")
 	return build_pdf(parsed_content, output_path)
